@@ -3,6 +3,7 @@
 Official [Geekflare](https://geekflare.com) skill for AI agents. It covers web search (including Google SERP), page scraping, metadata, brand data, screenshots, URL-to-PDF, and website diagnostics (uptime, DNS, TLS, redirects, broken links, load time, Lighthouse).
 
 [![skills.sh](https://skills.sh/b/geekflare/geekflare-skills)](https://skills.sh/geekflare/geekflare-skills)
+<a href="https://suedeai.directory/featured/#geekflare"><img src="https://suedeai.directory/badges/featured.svg" alt="Featured in the Agent Skills Directory by Suede AI" /></a>
 
 You need a [Geekflare account](https://dash.geekflare.com). Claude and Cursor connect through browser sign-in, so there is no API key to manage. Other clients use an API key from the dashboard, stored as the `GEEKFLARE_API_KEY` environment variable.
 
