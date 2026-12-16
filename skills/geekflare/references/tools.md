@@ -1,6 +1,6 @@
 # Geekflare MCP tool reference
 
-Parameter notes for the hosted Geekflare MCP server (`https://mcp.geekflare.com/{API_KEY}/mcp`). The live tool schema wins if anything here differs. Every tool requires `url` except `search`, which requires `query`.
+Parameter notes for the hosted Geekflare MCP server (`https://mcp.geekflare.com/{API_KEY}/mcp`). The live tool schema wins if anything here differs. Every tool requires `url` except `search` (`query`), `webScrapeAsync` (`urls`), and `webScrapeAsyncStatus` and `webScrapeAsyncCancel` (`id`).
 
 ## Search and content
 
@@ -54,6 +54,55 @@ Example: schema extraction with AI
   }
 }
 ```
+
+### `crawl`
+
+Follows links and sitemaps from `url` and returns every page. If it runs out of time, it returns the pages finished so far, marked as partial. Costs 0.25 credits per page without a browser, 1 with JavaScript rendering, and 4 more with a proxy.
+
+| Parameter | Values | Notes |
+| --- | --- | --- |
+| `url` | URL | Required. A sitemap URL crawls every page in it |
+| `maxPages` | 1–500, default 500 | Set it lower whenever you can |
+| `maxDepth` | default 3 | Links away from the start URL |
+| `allowPatterns` / `denyPatterns` | string arrays | e.g. `["/docs/*"]`, `["/tag/*", "/login"]` |
+| `includeExternal` | boolean, default false | Follow links to other domains |
+| `format` | `markdown` (default), `html` | |
+| `renderJS` | boolean, default true | `false` keeps every page at the lower rate; use it for static sites |
+| `proxyMode` | `auto`, `true`, `false` | `auto` uses a proxy only for pages that block the crawler |
+| `proxyCountry` | ISO code | Crawls through a proxy in that country |
+
+Example: read one section of a static docs site
+
+```json
+{ "url": "https://docs.example.com/guides/", "allowPatterns": ["/guides/*"], "maxPages": 50, "renderJS": false }
+```
+
+### `map`
+
+Lists every URL on a site with its status code and depth, without page content, plus `estimatedCredits`, the minimum cost of crawling the pages that load (0.25 credits each, before JavaScript rendering or proxies). Costs 1 credit per 1,000 URLs. Takes `url`, `maxPages` (1–10,000, default 500), `maxDepth` (0–10, default 3), `allowPatterns`, `denyPatterns`, `includeExternal`, and `timeout` (seconds to look before returning what it has found).
+
+### `webScrapeAsync`
+
+Scrapes 1–10,000 `urls` as one background job and returns a job `id`. Duplicates are removed, and invalid URLs are skipped and listed. Takes every `webScrape` option except `url` and `fileOutput`, applied to all URLs. Each page costs the same as `webScrape`; failed and duplicate URLs are free.
+
+```json
+{ "urls": ["https://example.com/a", "https://example.com/b"], "format": ["markdown"] }
+```
+
+### `webScrapeAsyncStatus`
+
+Returns the job's status, page counts, credits, and one page of results. Free.
+
+| Parameter | Values | Notes |
+| --- | --- | --- |
+| `id` | string | Required. From `webScrapeAsync` |
+| `offset` | default 0 | Results to skip |
+| `limit` | default 50 | Default and maximum are 20 with `includeContent` |
+| `includeContent` | boolean, default false | Returns the content instead of a temporary `contentUrl` link |
+
+### `webScrapeAsyncCancel`
+
+Cancels a job that has not finished. Takes `id`. Pages already scraped stay available and are charged.
 
 ### `metaScrape`
 

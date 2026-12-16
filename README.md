@@ -1,6 +1,6 @@
 # Geekflare agent skill
 
-Official [Geekflare](https://geekflare.com) skill for AI agents. It covers web search (including Google SERP), page scraping, metadata, brand data, screenshots, URL-to-PDF, and website diagnostics (uptime, DNS, TLS, redirects, broken links, load time, Lighthouse).
+Official [Geekflare](https://geekflare.com) skill for AI agents. It covers web search (including Google SERP), page scraping, website crawling and URL mapping, background scraping of URL lists, metadata, brand data, screenshots, URL-to-PDF, and website diagnostics (uptime, DNS, TLS, redirects, broken links, load time, Lighthouse).
 
 [![skills.sh](https://skills.sh/b/geekflare/geekflare-skills)](https://skills.sh/geekflare/geekflare-skills)
 <a href="https://suedeai.directory/featured/#geekflare"><img src="https://suedeai.directory/badges/featured.svg" alt="Featured in the Agent Skills Directory by Suede AI" /></a>
@@ -55,7 +55,7 @@ openclaw skills install @geekflare/geekflare
 
 ## Data, privacy, and support
 
-The plugins contain no executable code or hooks. They add a skill (instructions for the agent) and connect to the hosted MCP server at `mcp.geekflare.com`. The skill and MCP server send the queries, URLs, and options you ask about to Geekflare's API (`mcp.geekflare.com` / `api.geekflare.com`) under your Geekflare account, and use your account's credits. Browser sign-in goes through `dash.geekflare.com`. If no MCP server is connected and `GEEKFLARE_API_KEY` is set, the skill can call `api.geekflare.com` with `curl` using that key, and it sends the key nowhere else. Every tool is read-only. See the [Geekflare privacy policy](https://geekflare.com/privacy/).
+The plugins contain no executable code or hooks. They add a skill (instructions for the agent) and connect to the hosted MCP server at `mcp.geekflare.com`. The skill and MCP server send the queries, URLs, and options you ask about to Geekflare's API (`mcp.geekflare.com` / `api.geekflare.com`) under your Geekflare account, and use your account's credits. Browser sign-in goes through `dash.geekflare.com`. If no MCP server is connected and `GEEKFLARE_API_KEY` is set, the skill can call `api.geekflare.com` with `curl` using that key, and it sends the key nowhere else. No tool changes the websites it visits. `webScrapeAsync` and `webScrapeAsyncCancel` start and stop scraping jobs in your own Geekflare account. See the [Geekflare privacy policy](https://geekflare.com/privacy/).
 
 Support: [support@geekflare.com](mailto:support@geekflare.com) or [open an issue](https://github.com/geekflare/geekflare-skills/issues).
 
