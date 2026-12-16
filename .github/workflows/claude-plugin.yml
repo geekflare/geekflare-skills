@@ -1,0 +1,53 @@
+name: Sync claude-plugin branch
+
+# The Claude plugin directory tracks the claude-plugin branch.
+on:
+  push:
+    branches: [main]
+    paths:
+      - .claude-plugin/plugin.json
+      - .mcp.json
+      - skills/**
+      - assets/logo.png
+      - LICENSE
+      - .github/claude-plugin/**
+      - .github/scripts/build-claude-plugin.sh
+      - .github/workflows/claude-plugin.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: claude-plugin
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Build and push
+        run: |
+          build="$RUNNER_TEMP/plugin"
+          .github/scripts/build-claude-plugin.sh "$build"
+          source_sha="$(git rev-parse --short HEAD)"
+          branch="$RUNNER_TEMP/branch"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth 1 origin claude-plugin; then
+            git worktree add -B claude-plugin "$branch" FETCH_HEAD
+          else
+            git worktree add --detach "$branch"
+            git -C "$branch" checkout --orphan claude-plugin
+          fi
+          git -C "$branch" rm -rfq --ignore-unmatch .
+          cp -R "$build/." "$branch/"
+          git -C "$branch" add -A
+          if git -C "$branch" diff --cached --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git -C "$branch" commit -m "Sync Claude plugin from main ($source_sha)"
+          git -C "$branch" push origin HEAD:refs/heads/claude-plugin
