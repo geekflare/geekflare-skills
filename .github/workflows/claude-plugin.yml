@@ -12,6 +12,7 @@ on:
       - LICENSE
       - .github/claude-plugin/**
       - .github/scripts/build-claude-plugin.sh
+      - .github/scripts/claude-skill.py
       - .github/workflows/claude-plugin.yml
   workflow_dispatch:
 

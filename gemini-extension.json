@@ -1,6 +1,6 @@
 {
   "name": "geekflare",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "description": "Web search (incl. Google SERP), page scraping, website crawling, URL mapping, metadata, brand data, screenshots, URL-to-PDF, and website diagnostics (DNS, TLS, uptime, Lighthouse) via Geekflare.",
   "mcpServers": {
     "geekflare": {
