@@ -1,7 +1,7 @@
 {
   "name": "geekflare",
   "displayName": "Geekflare",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Live web search, page scraping to Markdown or JSON, website crawling, URL mapping, background scraping of URL lists, page metadata, brand data, screenshots, URL-to-PDF, and website diagnostics (uptime, DNS, TLS, redirects, broken links, load time, Lighthouse). Connects to the hosted Geekflare MCP server with browser sign-in.",
   "author": {
     "name": "Geekflare",
