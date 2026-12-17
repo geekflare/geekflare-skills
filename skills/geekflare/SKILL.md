@@ -1,20 +1,8 @@
 ---
 name: geekflare
 description: Use Geekflare for live web search (including full Google SERP results), scraping public webpages into Markdown or structured JSON, crawling whole websites, mapping every URL on a site, scraping long lists of URLs in one background job, page metadata, brand identity (logos, colors, fonts), screenshots, URL-to-PDF, and website diagnostics such as uptime, DNS, TLS/SSL, redirects, broken links, load time, and Lighthouse audits. Trigger when a user needs current public-web data, clean page content, the content or URL list of a whole site, a visual capture, or a health check of a website or domain, even if they do not mention Geekflare.
-version: 1.3.1
+version: 1.3.2
 homepage: https://geekflare.com
-metadata:
-  openclaw:
-    requires:
-      env:
-        - GEEKFLARE_API_KEY
-    primaryEnv: GEEKFLARE_API_KEY
-    envVars:
-      - name: GEEKFLARE_API_KEY
-        required: true
-        description: Geekflare API key from https://dash.geekflare.com, used by the Geekflare MCP server and REST API.
-    emoji: "🌐"
-    homepage: https://docs.geekflare.com/mcp/overview
 ---
 
 # Geekflare
@@ -35,55 +23,9 @@ Never print, log, echo, or repeat the API key, or a remote MCP URL that contains
 
 ## Setup
 
-Geekflare's MCP server comes in three forms. Pick the first one the client supports:
+This plugin connects Claude to the Geekflare MCP server it declares, named `geekflare`. The first time a Geekflare tool is used, Claude opens the browser so the user can sign in to their Geekflare account (free sign-up: <https://auth.geekflare.com/register?service=geekflare_api>) and approve the connection. No API key is needed.
 
-| Form | Configuration |
-| --- | --- |
-| Remote with browser sign-in (OAuth) | URL `https://mcp.geekflare.com/mcp` |
-| Remote with API key (streamable HTTP) | URL `https://mcp.geekflare.com/<API_KEY>/mcp` |
-| Local (stdio) | `npx -y @geekflare/mcp` with env `API_KEY=<API_KEY>` (Node.js 18+) |
-
-Browser sign-in needs no API key: the user signs in to their Geekflare account (free sign-up: <https://auth.geekflare.com/register?service=geekflare_api>) and approves the connection.
-
-The other two forms need an API key from <https://dash.geekflare.com>. Store it in the environment as `GEEKFLARE_API_KEY`, for example in the shell profile or the agent's `.env`, and keep it out of files that are committed to git. Reference the environment variable instead of writing the key into config wherever the client supports it.
-
-**Claude (claude.ai, Claude Desktop).** Go to **Customize > Connectors**, choose **Add custom connector**, enter `https://mcp.geekflare.com/mcp`, then choose **Connect**.
-
-**Claude Code.** Add the server, then run `/mcp` to sign in:
-
-```bash
-claude mcp add --transport http geekflare https://mcp.geekflare.com/mcp
-```
-
-**Cursor.** Add this to `~/.cursor/mcp.json` or `.cursor/mcp.json`, then choose **Connect** in Cursor's MCP settings:
-
-```json
-{
-  "mcpServers": {
-    "geekflare": {
-      "url": "https://mcp.geekflare.com/mcp"
-    }
-  }
-}
-```
-
-**Gemini CLI.** Install this repository as an extension. It registers the server and prompts for the key, storing it in the system keychain:
-
-```bash
-gemini extensions install https://github.com/geekflare/geekflare-skills
-```
-
-**OpenClaw.** `openclaw.json` expands `${VAR}`. Single quotes keep the shell from expanding it, so the config stores the reference, not the key:
-
-```bash
-openclaw mcp set geekflare '{"url":"https://mcp.geekflare.com/${GEEKFLARE_API_KEY}/mcp","transport":"streamable-http","requestTimeoutMs":120000}'
-```
-
-Then verify with `openclaw mcp probe geekflare`.
-
-**Other clients** (VS Code, Windsurf/Devin, Cline, Roo Code, Zed, Codex, n8n, …): see the per-client guides at <https://docs.geekflare.com/mcp/overview>. If a client cannot read environment variables in its MCP config, prefer the local `npx` form with `API_KEY` passed from the environment.
-
-Some calls (`crawl`, `lighthouse`, full-page screenshots of heavy pages) can take a minute or more. Raise the client's MCP request timeout if calls time out.
+If the Geekflare tools are missing, ask the user to check that the Geekflare plugin is installed and enabled. In Claude Code they can run `/mcp` and sign in to `geekflare`; in Claude they can open **Customize > Connectors** and connect Geekflare there.
 
 ## Choose the narrowest tool
 
