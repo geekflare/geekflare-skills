@@ -63,7 +63,7 @@ Support: [support@geekflare.com](mailto:support@geekflare.com) or [open an issue
 
 ## Maintainers: releasing
 
-Do not add anti-bot options (`proxyMode`, CAPTCHA bypass, stealth, proxy rotation) to the skill or listings; the Claude directory refuses them. See [AGENTS.md](AGENTS.md).
+The skill does not cover the API's `proxyMode`, `skipCaptcha` and `stealth` options, to meet the requirements of AI clients such as Claude and ChatGPT. See [AGENTS.md](AGENTS.md).
 
 Keep `version` in `skills/geekflare/SKILL.md`, `gemini-extension.json`, `plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, and `.claude-plugin/marketplace.json` in sync.
 
