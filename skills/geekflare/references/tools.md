@@ -1,6 +1,6 @@
 # Geekflare MCP tool reference
 
-Parameter notes for the hosted Geekflare MCP server (`https://mcp.geekflare.com/{API_KEY}/mcp`). The live tool schema wins if anything here differs. Every tool requires `url` except `search` (`query`), `webScrapeAsync` (`urls`), and `webScrapeAsyncStatus` and `webScrapeAsyncCancel` (`id`).
+Parameter notes for the hosted Geekflare MCP server (`https://mcp.geekflare.com/mcp`). The live tool schema wins if anything here differs. Every tool requires `url` except `search` (`query`), `webScrapeAsync` (`urls`), and `webScrapeAsyncStatus` and `webScrapeAsyncCancel` (`id`).
 
 ## Search and content
 

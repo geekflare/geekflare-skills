@@ -1,7 +1,7 @@
 ---
 name: geekflare
 description: Use Geekflare for live web search (including full Google SERP results), scraping public webpages into Markdown or structured JSON, crawling whole websites, mapping every URL on a site, scraping long lists of URLs in one background job, page metadata, brand identity (logos, colors, fonts), screenshots, URL-to-PDF, and website diagnostics such as uptime, DNS, TLS/SSL, redirects, broken links, load time, and Lighthouse audits. Trigger when a user needs current public-web data, clean page content, the content or URL list of a whole site, a visual capture, or a health check of a website or domain, even if they do not mention Geekflare.
-version: 1.3.2
+version: 1.3.3
 homepage: https://geekflare.com
 ---
 
@@ -13,19 +13,13 @@ Geekflare is a paid service with a free tier. Each call spends account credits (
 
 ## How to reach Geekflare
 
-Check in this order:
-
-1. **Geekflare MCP tools are connected** (tools named `search`, `webScrape`, `screenshot`, `dnsRecord`, …, often prefixed with the server name, e.g. `geekflare` or `mcp__geekflare__`). Use them. This is the preferred path.
-2. **No MCP tools, but you can run shell commands and `GEEKFLARE_API_KEY` is set.** Call the [REST API](#rest-api) with `curl`.
-3. **Neither.** Tell the user Geekflare is not connected yet and walk them through [Setup](#setup). Do not ask them to paste the key into chat.
-
-Never print, log, echo, or repeat the API key, or a remote MCP URL that contains it. On a 401, ask the user to reconnect the server and sign in again or, if they use a key, to check that `GEEKFLARE_API_KEY` is set and valid.
+Use the Geekflare MCP tools (named `search`, `webScrape`, `screenshot`, `dnsRecord`, …, often prefixed with the server name, e.g. `geekflare`). If they are not available, tell the user Geekflare is not connected yet and walk them through [Setup](#setup). Never ask the user for an API key or to paste one into chat.
 
 ## Setup
 
 This plugin connects Claude to the Geekflare MCP server it declares, named `geekflare`. The first time a Geekflare tool is used, Claude opens the browser so the user can sign in to their Geekflare account (free sign-up: <https://auth.geekflare.com/register?service=geekflare_api>) and approve the connection. No API key is needed.
 
-If the Geekflare tools are missing, ask the user to check that the Geekflare plugin is installed and enabled. In Claude Code they can run `/mcp` and sign in to `geekflare`; in Claude they can open **Customize > Connectors** and connect Geekflare there.
+If the Geekflare tools are missing, ask the user to check that the Geekflare plugin is enabled and that they have signed in to the `geekflare` server in Claude's connector or MCP server settings.
 
 ## Choose the narrowest tool
 
@@ -112,46 +106,18 @@ Run the relevant subset, in parallel when possible: `siteStatus`, `tlsScan`, `dn
 
 | Response | What to do |
 | --- | --- |
-| 401 / invalid key | Ask the user to reconnect and sign in again, or to set or fix `GEEKFLARE_API_KEY`. Do not retry. |
+| 401 / not signed in | Ask the user to reconnect the Geekflare server and sign in again. Do not retry. |
 | 402 / 403 / quota or credit message | Tell the user their plan or credits are the limit. Do not retry. |
 | 400 / 422 | Fix the arguments (URL format, enum value) once; otherwise report the input problem. |
 | 429 | Back off and retry once or twice. |
-| Timeout / 5xx | For `crawl`, lower `maxPages` or narrow `allowPatterns` first. For `webScrapeAsync`, the job may already have started, so tell the user before submitting it again. Otherwise retry once; for `lighthouse` or heavy pages, increase `requestTimeoutMs` in the server config. Then report the failure. |
+| Timeout / 5xx | For `crawl`, lower `maxPages` or narrow `allowPatterns` first. For `webScrapeAsync`, the job may already have started, so tell the user before submitting it again. Otherwise retry once, then report the failure. |
 | Target site unreachable | Report it; `siteStatus` can confirm whether the site is down. |
 
 Do not repeat an unchanged failing request; each attempt spends credits.
-
-## REST API
-
-When MCP tools are not available, the same features are served at `https://api.geekflare.com`. Every endpoint is a `POST` with a JSON body, except the async job status, which is a `GET`. The key goes in the `x-api-key` header, never in the URL or query string:
-
-```bash
-curl -sS -X POST https://api.geekflare.com/dnsrecord \
-  -H "x-api-key: $GEEKFLARE_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"url":"https://example.com","types":["A","MX"]}'
-```
-
-| MCP tool | REST path | MCP tool | REST path |
-| --- | --- | --- | --- |
-| `search` | `/search` | `siteStatus` | `/up` |
-| `webScrape` | `/webscraping` | `dnsRecord` | `/dnsrecord` |
-| `metaScrape` | `/metascraping` | `tlsScan` | `/tlsscan` |
-| `brand` | `/brand` | `redirectCheck` | `/redirectcheck` |
-| `screenshot` | `/screenshot` | `brokenLink` | `/brokenlink` |
-| `url2Pdf` | `/url2pdf` | `openPorts` | `/openport` |
-| `lighthouse` | `/lighthouse` | `loadTime` | `/loadtime` |
-| `crawl` | `/crawl/sync` | `map` | `/map` |
-| `webScrapeAsync` | `/webscraping/async` | `webScrapeAsyncStatus` | `GET /webscraping/async/{id}` |
-| `webScrapeAsyncCancel` | `/webscraping/async/{id}/cancel` | | |
-
-REST also has background versions of crawl (`/crawl`) and map (`/map/async`) for jobs too large for one response.
-
-Body fields mostly match the MCP parameters in [references/tools.md](references/tools.md). Before guessing a field, check the endpoint's page, listed in <https://docs.geekflare.com/llms.txt>. Pass the key via the environment variable (`$GEEKFLARE_API_KEY`), never as a literal in the command.
 
 ## Links
 
 - MCP server: <https://docs.geekflare.com/mcp/overview>
 - API docs: <https://docs.geekflare.com>
-- Dashboard and API key: <https://dash.geekflare.com>
+- Dashboard: <https://dash.geekflare.com>
 - Support: <https://geekflare.com/contact/?product=api>
