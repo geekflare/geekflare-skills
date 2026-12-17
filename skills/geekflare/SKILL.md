@@ -1,7 +1,7 @@
 ---
 name: geekflare
 description: Use Geekflare for live web search (including full Google SERP results), scraping public webpages into Markdown or structured JSON, crawling whole websites, mapping every URL on a site, scraping long lists of URLs in one background job, page metadata, brand identity (logos, colors, fonts), screenshots, URL-to-PDF, and website diagnostics such as uptime, DNS, TLS/SSL, redirects, broken links, load time, and Lighthouse audits. Trigger when a user needs current public-web data, clean page content, the content or URL list of a whole site, a visual capture, or a health check of a website or domain, even if they do not mention Geekflare.
-version: 1.3.1
+version: 1.3.2
 homepage: https://geekflare.com
 metadata:
   openclaw:
