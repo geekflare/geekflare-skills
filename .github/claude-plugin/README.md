@@ -4,6 +4,10 @@ Live web data and website diagnostics in Claude: web search, page scraping, webs
 
 The plugin contains a skill (instructions for Claude) and a connection to the hosted Geekflare MCP server at `https://mcp.geekflare.com/mcp`. It has no scripts, hooks or other executable code.
 
+## AI-generated output
+
+Most tools return data straight from the page or the check. When you use `webScrape` with `aiPrompt` (summaries, structured extraction, listings, sentiment or keywords) or `search` with `groundedAnswer`, the answer is written by Google's Gemini 2.5 Flash-Lite model, which Geekflare calls through Google's Gemini API. The page or search result content is sent to that model to produce the result.
+
 ## Sign in
 
 Claude opens your browser to sign in with your Geekflare account the first time you use a tool. There is no API key to manage. New accounts are free and include 500 credits a month.

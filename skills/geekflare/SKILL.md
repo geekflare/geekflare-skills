@@ -93,10 +93,10 @@ Some calls (`crawl`, `lighthouse`, full-page screenshots of heavy pages) can tak
 | See the actual Google results page (rankings, People Also Ask, AI Overview, related searches) | `search` with `serp: true` | First page only; set `location`/`city` for local results |
 | News or image results | `search` with `source: "news"` / `"images"` | |
 | Search and read the top results in one step | `search` with `scrape: true` | `scrapeLimit` 1–10 (default 3) |
-| A short, cited answer to a question | `search` with `groundedAnswer: true` | Still return the source URLs |
+| A short, cited answer to a question | `search` with `groundedAnswer: true` | Written by Google's Gemini 2.5 Flash-Lite; say so and still return the source URLs |
 | Read one page as clean text | `webScrape` | Default `format: ["markdown"]`; `markdown-llm` for compact LLM-ready text |
 | Extract typed fields from a page | `webScrape` with `aiPrompt` (`type: "schema"`) or `extractionMode` | `template: "product"` or `"contact"` for common shapes |
-| Summarize, list items, sentiment, or keywords from a page | `webScrape` with `aiPrompt` (`type: "summary"`, `"listing"`, `"sentiment"`, `"keywords"`, `"prompt"`) | Extra credits; prefer plain Markdown when you can summarize yourself |
+| Summarize, list items, sentiment, or keywords from a page | `webScrape` with `aiPrompt` (`type: "summary"`, `"listing"`, `"sentiment"`, `"keywords"`, `"prompt"`) | Extra credits; the output is written by Google's Gemini 2.5 Flash-Lite, so tell the user when results come from it; prefer plain Markdown when you can summarize yourself |
 | Read a whole site or section when you do not have the URLs | `crawl` | Up to 500 pages in one response; set `maxPages` and `allowPatterns` |
 | List every URL on a site, or find URLs that return errors | `map` | Status code and depth, no page content; 1 credit per 1,000 URLs, up to 10,000 |
 | Scrape a list of URLs you already have | `webScrapeAsync`, then `webScrapeAsyncStatus` | Up to 10,000 URLs in one background job; takes the `webScrape` options |

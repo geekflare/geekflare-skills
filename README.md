@@ -7,6 +7,8 @@ Official [Geekflare](https://geekflare.com) skill for AI agents. It covers web s
 
 You need a [Geekflare account](https://dash.geekflare.com). Claude and Cursor connect through browser sign-in, so there is no API key to manage. Other clients use an API key from the dashboard, stored as the `GEEKFLARE_API_KEY` environment variable.
 
+**AI-generated output:** with `webScrape` and `aiPrompt` (summaries, structured extraction, listings, sentiment, keywords) or `search` with `groundedAnswer`, the answer is written by Google's Gemini 2.5 Flash-Lite model, which Geekflare calls through Google's Gemini API. Other tools return data from the page or check directly.
+
 ## Install
 
 **Claude Code, Cursor, Codex, Copilot, Windsurf, and other agents** (via [skills.sh](https://skills.sh)):
