@@ -57,7 +57,7 @@ Example: schema extraction with AI
 
 ### `crawl`
 
-Follows links and sitemaps from `url` and returns every page. If it runs out of time, it returns the pages finished so far, marked as partial. Costs 0.25 credits per page without a browser, 1 with JavaScript rendering, and 4 more with a proxy.
+Follows links and sitemaps from `url` and returns every page. If it runs out of time, it returns the pages finished so far, marked as partial. Costs 0.25 credits per page without a browser, 1 with JavaScript rendering, and 4 more with `proxyCountry`.
 
 | Parameter | Values | Notes |
 | --- | --- | --- |
@@ -68,8 +68,7 @@ Follows links and sitemaps from `url` and returns every page. If it runs out of 
 | `includeExternal` | boolean, default false | Follow links to other domains |
 | `format` | `markdown` (default), `html` | |
 | `renderJS` | boolean, default true | `false` keeps every page at the lower rate; use it for static sites |
-| `proxyMode` | `auto`, `true`, `false` | `auto` uses a proxy only for pages that block the crawler |
-| `proxyCountry` | ISO code | Crawls through a proxy in that country |
+| `proxyCountry` | ISO code | Crawls the site as a visitor in that country sees it (local prices, language, regional content) |
 
 Example: read one section of a static docs site
 
