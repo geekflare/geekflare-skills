@@ -63,6 +63,8 @@ Support: [support@geekflare.com](mailto:support@geekflare.com) or [open an issue
 
 ## Maintainers: releasing
 
+Do not add anti-bot options (`proxyMode`, CAPTCHA bypass, stealth, proxy rotation) to the skill or listings; the Claude directory refuses them. See [AGENTS.md](AGENTS.md).
+
 Keep `version` in `skills/geekflare/SKILL.md`, `gemini-extension.json`, `plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, and `.claude-plugin/marketplace.json` in sync.
 
 **skills.sh** has no publish step. Listing and ranking come from `npx skills add` install telemetry, so pushing to `main` is the release.
